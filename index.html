@@ -1,0 +1,336 @@
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Practices · Captación de Leads &amp; Always-On · Sony Music Latin | Sync · Beyonder Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#FFFFFF;
+    --ink-soft:#B9B9B9;
+    --paper:#000000;
+    --paper-2:#111111;
+    --accent:#AB1D75;
+    --accent-soft:#C258A0;
+    --ok:#5FAE7A;
+    --line: rgba(255,255,255,0.12);
+    --line-strong: rgba(255,255,255,0.20);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- eyebrow / labels ---------- */
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:16px;height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    padding:72px 0 48px;
+    border-bottom:1px solid var(--line-strong);
+  }
+  .brand{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:40px;
+  }
+  h1{
+    font-family:'Spectral',serif;
+    font-weight:600;
+    font-size:clamp(34px,5vw,54px);
+    line-height:1.08;
+    margin:18px 0 8px;
+    letter-spacing:-0.01em;
+    color:var(--accent);
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--accent);
+  }
+  .subtitle{
+    font-size:16px;
+    color:var(--ink-soft);
+    max-width:600px;
+    margin-top:14px;
+  }
+  .intro{
+    margin-top:28px;
+    font-size:16px;
+    color:var(--ink);
+    max-width:660px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+  }
+  .meta-grid{
+    margin-top:44px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    border-top:1px solid var(--line);
+    padding-top:24px;
+  }
+  .meta-item .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .meta-item .value{font-size:15px;font-weight:500;color:var(--ink);}
+
+  /* ---------- stamp badge ---------- */
+  .stamp{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    padding:5px 10px 5px 9px;
+    border:1.5px solid currentColor;
+    border-radius:3px;
+    transform:rotate(-1.5deg);
+    white-space:nowrap;
+  }
+  .stamp::before{content:"●";font-size:8px;}
+  .stamp.validado{color:var(--ok);}
+  .stamp.nuevo{color:var(--accent);}
+
+  /* ---------- section ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--line);}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;}
+  .section-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--accent-soft);
+  }
+  h2{
+    font-family:'Spectral',serif;
+    font-weight:600;
+    font-size:28px;
+    margin:0;
+    color:var(--accent);
+  }
+  .lede{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:680px;
+    margin-top:18px;
+  }
+  p{margin:0 0 14px;}
+
+  /* ---------- initiative cards ---------- */
+  .initiatives{margin-top:40px;display:flex;flex-direction:column;gap:1px;background:var(--line-strong);border:1px solid var(--line-strong);}
+  .card{background:var(--paper-2);padding:32px;}
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .card-title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .card-idx{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--accent-soft);
+    font-size:13px;
+  }
+  .card h3{
+    font-family:'Spectral',serif;
+    font-weight:600;
+    font-size:21px;
+    margin:0;
+    color:var(--accent);
+  }
+  .card .who{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .card p.desc{margin-top:16px;color:var(--ink-soft);font-size:15px;max-width:640px;}
+  .tags{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
+  .tag .label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:4px;}
+  .tag .val{font-size:13.5px;color:var(--ink-soft);}
+
+  /* ---------- note / clarification block ---------- */
+  .note{
+    margin-top:40px;
+    border:1px solid var(--line-strong);
+    background:var(--paper-2);
+    padding:26px 28px;
+  }
+  .note h4{font-family:'Spectral',serif;font-size:17px;margin:0 0 10px;font-weight:600;color:var(--accent);}
+  .note p{font-size:14.5px;color:var(--ink-soft);margin:0;}
+
+  /* ---------- closing ---------- */
+  .closing{padding:72px 0 48px;text-align:left;border-bottom:none;}
+  .closing .stamp-seal{
+    width:118px;height:118px;
+    border:1.5px solid var(--accent);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:var(--accent);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    transform:rotate(-8deg);
+    margin-bottom:28px;
+    padding:10px;
+  }
+  .closing blockquote{
+    font-family:'Spectral',serif;
+    font-style:italic;
+    font-size:22px;
+    max-width:640px;
+    color:var(--ink);
+    margin:0 0 8px;
+    line-height:1.4;
+  }
+  footer{
+    padding:28px 0 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.05em;
+  }
+
+  @media (max-width:720px){
+    .meta-grid{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+<script src="chrome-extension://liecbddmkiiihnedobmlmillhodjkdmb/js/recordConsoleEvents.js"></script></head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">Beyonder Agency</div>
+    <h1>Captación de leads &amp;<br><em>campaña always-on</em></h1>
+    <div class="subtitle">Sony Music Latin | Sync 2026 · Licensing &amp; Clearance · sonylatin.com/licensing</div>
+
+    <p class="intro">Como resultado de la llamada sostenida con el equipo de Sony Music Latin | Sync, en la que se discutieron distintas acciones orientadas a fortalecer la captación de leads y a mejorar la experiencia del sitio web, se desprenden las siguientes recomendaciones.</p>
+
+    <div class="meta-grid">
+      <div class="meta-item"><div class="label">Cliente</div><div class="value">Sony Music Latin | Sync</div></div>
+      <div class="meta-item"><div class="label">Área</div><div class="value">Licensing / Clearance</div></div>
+      <div class="meta-item"><div class="label">Enfoque</div><div class="value">Always-On · Sin dependencia de campaña puntual</div></div>
+    </div>
+  </header>
+
+  <!-- 01 BEST PRACTICES -->
+  <section>
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Best Practices</h2>
+    </div>
+    <p class="lede">Tres iniciativas para pasar de una página informativa a un motor de captación permanente.</p>
+
+    <div class="initiatives">
+
+      <!-- Card 1 -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title-row">
+            <span class="card-idx">01</span>
+            <h3>Lead magnet: caso de éxito descargable</h3>
+          </div>
+        </div>
+        <p class="desc">Un caso de éxito de clearance/licensing en PDF, disponible a cambio de datos de contacto (nombre, empresa, email). Es la puerta de entrada más directa: la marca o agencia entiende, con un ejemplo real, qué gana al trabajar el proceso con Sony Music Latin | Sync.</p>
+        <div class="tags">
+          <div class="tag"><div class="label">Formato</div><div class="val">PDF descargable</div></div>
+          <div class="tag"><div class="label">A cambio de</div><div class="val">Nombre · Empresa · Email</div></div>
+          <div class="tag"><div class="label">KPI</div><div class="val">Descargas / mes · Leads capturados</div></div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title-row">
+            <span class="card-idx">02</span>
+            <h3>Webinar educativo: cómo funciona el clearance</h3>
+          </div>
+        </div>
+        <p class="desc">Sesión de ~30 minutos, con cadencia bimensual, explicando en términos simples cómo funciona el proceso de clearance/licensing. El objetivo no es vender: es atraer a marcas y agencias que hoy no conocen el proceso y no saben por dónde empezar. El registro al webinar se convierte, de forma natural, en el segundo canal de captación de leads.</p>
+        <div class="tags">
+          <div class="tag"><div class="label">Duración</div><div class="val">~30 min</div></div>
+          <div class="tag"><div class="label">Cadencia</div><div class="val">Bimensual</div></div>
+          <div class="tag"><div class="label">Audiencia</div><div class="val">Marcas y agencias nuevas al proceso</div></div>
+          <div class="tag"><div class="label">KPI</div><div class="val">Registros · Asistencia · Leads calificados</div></div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title-row">
+            <span class="card-idx">03</span>
+            <h3>Actualización de sonylatin.com/licensing</h3>
+          </div>
+        </div>
+        <div class="who">Base necesaria para que 01 y 02 conviertan bien</div>
+        <p class="desc">Incorporar una sección de preguntas frecuentes (FAQs) y casos de éxito directamente en la página. Hoy la página está desactualizada, y es el destino natural del tráfico que generen el lead magnet y el webinar — conviene resolverlo en paralelo, no después.</p>
+        <div class="tags">
+          <div class="tag"><div class="label">Contenido</div><div class="val">FAQs + casos de éxito</div></div>
+          <div class="tag"><div class="label">Por qué ahora</div><div class="val">Es el destino del tráfico de 01 y 02</div></div>
+          <div class="tag"><div class="label">KPI</div><div class="val">Tiempo en página · Tasa de conversión a formulario</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="note">
+      <h4>Aclaración de alcance</h4>
+      <p>sonymusiclatin.com <strong>no</strong> es un sitio administrado por Beyonder — lo maneja otro proveedor.</p>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="stamp-seal">Sony Music<br>Latin · Licensing<br>2026</div>
+    <blockquote>Educar primero, capturar después: así se construye una base de leads calificados de forma sostenida — sin depender de campañas puntuales.</blockquote>
+  </div>
+
+  <footer>
+    <span>Beyonder Agency</span>
+    <span>Confidencial · Sony Music Latin · Licensing 2026</span>
+  </footer>
+
+</div>
+
+
+</body></html>
